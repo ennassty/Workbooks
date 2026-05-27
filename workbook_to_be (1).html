@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TO BE — Workbook @ennassty</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --card: #faf6ee;
+    --pink: #ff1695;
+    --pink-soft: rgba(255,22,149,0.12);
+    --pink-border: rgba(255,22,149,0.3);
+    --text: #1a1410;
+    --text-muted: #6b5e52;
+    --text-light: #9c8e82;
+    --border: rgba(26,20,16,0.1);
+    --green: #2d8a5e;
+    --green-bg: rgba(45,138,94,0.1);
+    --orange: #c95e00;
+    --orange-bg: rgba(201,94,0,0.1);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    background-color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Dotted grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(26,20,16,0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Decorative circles top-right */
+  .deco-circles-tr {
+    position: fixed;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .deco-circles-tr::before, .deco-circles-tr::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,22,149,0.2);
+  }
+  .deco-circles-tr::before { inset: 0; }
+  .deco-circles-tr::after { inset: 30px; }
+
+  /* Decorative circles bottom-left */
+  .deco-circles-bl {
+    position: fixed;
+    bottom: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .deco-circles-bl::before, .deco-circles-bl::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,22,149,0.15);
+  }
+  .deco-circles-bl::before { inset: 0; }
+  .deco-circles-bl::after { inset: 28px; }
+
+  /* Cross decorations */
+  .deco-cross {
+    position: fixed;
+    font-size: 18px;
+    color: rgba(255,22,149,0.25);
+    pointer-events: none;
+    z-index: 0;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  /* Dash marks */
+  .deco-dash {
+    position: fixed;
+    width: 24px;
+    height: 2px;
+    background: rgba(255,22,149,0.2);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 2px;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 48px 0 32px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .header h1 span {
+    color: var(--pink);
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .header-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink) 0%, transparent 70%);
+    margin-top: 28px;
+    border-radius: 3px;
+  }
+
+  .watermark {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255,22,149,0.3);
+    text-transform: uppercase;
+  }
+
+  /* VOCABULARY BLOCK */
+  .vocab-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 40px;
+  }
+
+  .vocab-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-item {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border-left: 3px solid var(--pink);
+  }
+
+  .vocab-item .en {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .vocab-item .ru {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* SECTION HEADER */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--pink);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXERCISE CARD */
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .ex-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    background: var(--pink-soft);
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  .ex-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .ex-card p.hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .ex-num-badge {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* MULTIPLE CHOICE */
+  .mc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .mc-item:hover { border-color: var(--pink-border); }
+
+  .mc-item.correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .mc-item.wrong {
+    border-color: var(--orange);
+    background: var(--orange-bg);
+  }
+
+  .mc-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: border-color 0.18s, background 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mc-item.correct .mc-radio { border-color: var(--green); background: var(--green); }
+  .mc-item.wrong .mc-radio { border-color: var(--orange); background: var(--orange); }
+  .mc-item.correct .mc-radio::after,
+  .mc-item.wrong .mc-radio::after {
+    content: '';
+    width: 7px; height: 7px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .mc-text { flex: 1; }
+  .mc-explain {
+    font-size: 12px;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .mc-item.correct .mc-explain { color: var(--green); }
+  .mc-item.wrong .mc-explain { color: var(--orange); }
+
+  /* FILL IN */
+  .fill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fill-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .fill-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink);
+    min-width: 20px;
+  }
+
+  .fill-sentence {
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+
+  .fill-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 2px 6px;
+    min-width: 70px;
+    width: 90px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .fill-input:focus { border-color: var(--text); }
+  .fill-input.correct { border-color: var(--green); color: var(--green); }
+  .fill-input.wrong { border-color: var(--orange); color: var(--orange); }
+
+  /* ERROR CORRECTION */
+  .error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .error-row {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  @media (max-width: 520px) {
+    .error-row { grid-template-columns: 1fr; }
+  }
+
+  .error-sentence {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .error-input {
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    padding: 4px 8px;
+    width: 100%;
+    outline: none;
+  }
+
+  .error-input.correct { border-color: var(--green); color: var(--green); }
+  .error-input.wrong { border-color: var(--orange); color: var(--orange); }
+
+  /* REORDER */
+  .reorder-sentence {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  /* MATCHING */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .match-grid { grid-template-columns: 1fr; }
+  }
+
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+
+  .match-item {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.18s;
+    position: relative;
+  }
+
+  .match-item.selected { border-color: var(--pink); background: var(--pink-soft); }
+  .match-item.matched-ok { border-color: var(--green); background: var(--green-bg); }
+  .match-item.matched-fail { border-color: var(--orange); background: var(--orange-bg); }
+
+  .match-badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--pink);
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* CHOOSE CORRECT */
+  .inline-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--pink-soft);
+    border: 1.5px solid var(--pink-border);
+    border-radius: 6px;
+    padding: 1px 4px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink);
+    transition: background 0.18s;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .inline-choice:hover { background: rgba(255,22,149,0.2); }
+  .inline-choice.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+  .inline-choice.wrong { background: var(--orange-bg); border-color: var(--orange); color: var(--orange); }
+
+  /* BUTTONS */
+  .check-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: opacity 0.18s, transform 0.15s;
+  }
+
+  .check-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .check-btn:active { transform: scale(0.97); }
+
+  .reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    margin-left: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.18s;
+  }
+
+  .reset-btn:hover { border-color: var(--pink-border); color: var(--pink); }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 18px;
+    transition: opacity 0.3s;
+  }
+
+  .feedback.good { color: var(--green); }
+  .feedback.bad { color: var(--orange); }
+
+  /* TELEGRAM BLOCK */
+  .tg-block {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 100%);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    margin-top: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tg-block::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,22,149,0.2);
+  }
+
+  .tg-block::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,22,149,0.15);
+  }
+
+  .tg-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .tg-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .tg-block p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .tg-prompt {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .tg-prompt p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .tg-prompt strong {
+    color: var(--pink);
+    font-weight: 600;
+  }
+
+  .tg-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tg-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  .tg-rule-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .tg-send-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    padding: 11px 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: opacity 0.18s;
+  }
+
+  .tg-send-btn:hover { opacity: 0.85; }
+
+  /* SCORE BAR */
+  .score-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .score-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .score-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--pink);
+  }
+
+  .score-total { font-size: 16px; color: var(--text-muted); }
+
+  .score-track {
+    flex: 1;
+    min-width: 120px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    background: var(--pink);
+    border-radius: 6px;
+    transition: width 0.6s ease;
+    width: 0%;
+  }
+
+  /* PROGRESS */
+  .progress-strip {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .prog-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+
+  .prog-dot.done { background: var(--green); }
+  .prog-dot.active { background: var(--pink); }
+
+  /* FOOTER WATERMARK */
+  .footer-wm {
+    text-align: center;
+    padding: 24px 0 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(255,22,149,0.25);
+    text-transform: uppercase;
+  }
+
+  /* TRANSLATION TASK */
+  .trans-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .trans-row {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .trans-ru {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .trans-input {
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    padding: 4px 6px;
+    outline: none;
+  }
+
+  .trans-input.correct { border-color: var(--green); color: var(--green); }
+  .trans-input.wrong { border-color: var(--orange); color: var(--orange); }
+
+  /* SENTENCE BUILDER */
+  .builder-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .word-chip {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+  }
+
+  .word-chip:hover { border-color: var(--pink-border); background: var(--pink-soft); color: var(--pink); }
+  .word-chip.used { opacity: 0.3; cursor: default; pointer-events: none; }
+
+  .builder-area {
+    min-height: 44px;
+    background: var(--cream);
+    border: 2px dashed var(--pink-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .builder-area.has-content { color: var(--text); }
+
+  .placed-chip {
+    background: var(--pink-soft);
+    border: 1.5px solid var(--pink-border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+
+  .placed-chip:hover { opacity: 0.7; }
+
+  .builder-area.correct-ans { border-color: var(--green); border-style: solid; }
+  .builder-area.wrong-ans { border-color: var(--orange); border-style: solid; }
+
+  /* TAG QUESTION */
+  .tag-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .tag-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--cream);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+  }
+
+  .tag-select {
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink);
+    outline: none;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .tag-select.correct { border-color: var(--green); color: var(--green); }
+  .tag-select.wrong { border-color: var(--orange); color: var(--orange); }
+
+  /* QUICK FIRE — radio based */
+  .qf-sentence {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .qf-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .qf-options input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .qf-label {
+    display: inline-block;
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 22px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, color 0.18s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .qf-label.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); cursor: default; }
+  .qf-label.wrong   { background: var(--orange-bg); border-color: var(--orange); color: var(--orange); cursor: default; }
+  .qf-options.done .qf-label { cursor: default; }
+
+  /* TIMELINE / SEQUENCE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 26px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tl-dot span { font-size: 10px; font-weight: 700; color: white; }
+  .tl-content { flex: 1; }
+  .tl-time { font-size: 11px; font-weight: 600; color: var(--pink); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .tl-text { font-size: 14px; color: var(--text-muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .wrapper { padding: 0 16px 60px; }
+    .ex-card { padding: 20px 18px; }
+    .vocab-block { padding: 20px 18px; }
+    .fill-input { width: 75px; }
+    .tg-block { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorative elements -->
+<div class="deco-circles-tr"></div>
+<div class="deco-circles-bl"></div>
+<span class="deco-cross" style="top:140px;left:12px">+</span>
+<span class="deco-cross" style="top:320px;right:14px">+</span>
+<span class="deco-cross" style="bottom:280px;left:10px">+</span>
+<span class="deco-cross" style="bottom:140px;right:12px">+</span>
+<div class="deco-dash" style="top:200px;left:16px"></div>
+<div class="deco-dash" style="top:500px;right:14px;transform:rotate(90deg)"></div>
+<div class="deco-dash" style="bottom:220px;left:14px;transform:rotate(90deg)"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="watermark">@ennassty</div>
+    <p class="header-eyebrow">Workbook · American English · Level A1–A2</p>
+    <h1>Verb <span>TO BE</span></h1>
+    <p class="header-sub">am · is · are · was · were · will be — всё в одном месте</p>
+    <div class="header-divider"></div>
+  </header>
+
+  <!-- VOCABULARY -->
+  <div class="vocab-block">
+    <h2>Лексика в этом воркбуке</h2>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="en">tired</div><div class="ru">уставший</div></div>
+      <div class="vocab-item"><div class="en">busy</div><div class="ru">занятый</div></div>
+      <div class="vocab-item"><div class="en">ready</div><div class="ru">готовый</div></div>
+      <div class="vocab-item"><div class="en">available</div><div class="ru">доступен / свободен</div></div>
+      <div class="vocab-item"><div class="en">late</div><div class="ru">опоздать / поздно</div></div>
+      <div class="vocab-item"><div class="en">on a trip</div><div class="ru">в поездке</div></div>
+      <div class="vocab-item"><div class="en">supplier</div><div class="ru">поставщик</div></div>
+      <div class="vocab-item"><div class="en">deal</div><div class="ru">сделка</div></div>
+      <div class="vocab-item"><div class="en">flight</div><div class="ru">рейс</div></div>
+      <div class="vocab-item"><div class="en">sold out</div><div class="ru">распродано</div></div>
+      <div class="vocab-item"><div class="en">online</div><div class="ru">онлайн / в сети</div></div>
+      <div class="vocab-item"><div class="en">seller</div><div class="ru">продавец</div></div>
+      <div class="vocab-item"><div class="en">meeting</div><div class="ru">встреча</div></div>
+      <div class="vocab-item"><div class="en">worried</div><div class="ru">обеспокоенный</div></div>
+      <div class="vocab-item"><div class="en">excited</div><div class="ru">взволнованный (хорошо)</div></div>
+      <div class="vocab-item"><div class="en">bored</div><div class="ru">скучает</div></div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 1: QUICK FIRE ── -->
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-title">Quick fire — выбери правильную форму</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 1 -->
+  <div class="ex-card" id="ex1">
+    <span class="ex-tag">Choose the right form</span>
+    <span class="ex-num-badge">01 / 22</span>
+    <h3>Tap the right word</h3>
+    <p class="hint">Нажми на правильный вариант. Подлежащее подсказывает форму.</p>
+    <div style="display:flex;flex-direction:column;gap:16px" id="qf1-container">
+      <div class="qf-item">
+        <div class="qf-sentence">I ___ from Russia.</div>
+        <div class="qf-options" id="qo-q1a">
+          <input type="radio" name="q1a" id="q1a-1"><label class="qf-label" for="q1a-1" data-correct="true" data-group="q1a" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="q1a" id="q1a-2"><label class="qf-label" for="q1a-2" data-correct="false" data-group="q1a" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="q1a" id="q1a-3"><label class="qf-label" for="q1a-3" data-correct="false" data-group="q1a" onclick="qfLabel(this)">are</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">She ___ a great seller.</div>
+        <div class="qf-options" id="qo-q1b">
+          <input type="radio" name="q1b" id="q1b-1"><label class="qf-label" for="q1b-1" data-correct="false" data-group="q1b" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="q1b" id="q1b-2"><label class="qf-label" for="q1b-2" data-correct="true" data-group="q1b" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="q1b" id="q1b-3"><label class="qf-label" for="q1b-3" data-correct="false" data-group="q1b" onclick="qfLabel(this)">are</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">We ___ in Bangkok right now.</div>
+        <div class="qf-options" id="qo-q1c">
+          <input type="radio" name="q1c" id="q1c-1"><label class="qf-label" for="q1c-1" data-correct="false" data-group="q1c" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="q1c" id="q1c-2"><label class="qf-label" for="q1c-2" data-correct="false" data-group="q1c" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="q1c" id="q1c-3"><label class="qf-label" for="q1c-3" data-correct="true" data-group="q1c" onclick="qfLabel(this)">are</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">My supplier ___ in China.</div>
+        <div class="qf-options" id="qo-q1d">
+          <input type="radio" name="q1d" id="q1d-1"><label class="qf-label" for="q1d-1" data-correct="false" data-group="q1d" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="q1d" id="q1d-2"><label class="qf-label" for="q1d-2" data-correct="true" data-group="q1d" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="q1d" id="q1d-3"><label class="qf-label" for="q1d-3" data-correct="false" data-group="q1d" onclick="qfLabel(this)">are</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">The prices ___ too high.</div>
+        <div class="qf-options" id="qo-q1e">
+          <input type="radio" name="q1e" id="q1e-1"><label class="qf-label" for="q1e-1" data-correct="false" data-group="q1e" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="q1e" id="q1e-2"><label class="qf-label" for="q1e-2" data-correct="false" data-group="q1e" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="q1e" id="q1e-3"><label class="qf-label" for="q1e-3" data-correct="true" data-group="q1e" onclick="qfLabel(this)">are</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: FILL IN ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">02</span>
+    <span class="section-title">Fill in the blanks</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 2 -->
+  <div class="ex-card" id="ex2">
+    <span class="ex-tag">Fill in — Present</span>
+    <span class="ex-num-badge">02 / 22</span>
+    <h3>Вставь am / is / are</h3>
+    <p class="hint">Настоящее время. Впиши форму TO BE в пропуск.</p>
+    <div class="fill-list" id="fill2">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">My partner <input class="fill-input" data-ans="is" placeholder="___"> really good at deals.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">I <input class="fill-input" data-ans="am" placeholder="___"> not available on Friday.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">The items <input class="fill-input" data-ans="are" placeholder="___"> sold out.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">You <input class="fill-input" data-ans="are" placeholder="___"> late again.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">5.</span>
+        <span class="fill-sentence">He <input class="fill-input" data-ans="is" placeholder="___"> worried about the meeting.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">6.</span>
+        <span class="fill-sentence">We <input class="fill-input" data-ans="are" placeholder="___"> excited about the trip to Dubai.</span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill2', 'fb2')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill2', 'fb2')">Reset</button>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- Ex 3 -->
+  <div class="ex-card" id="ex3">
+    <span class="ex-tag">Fill in — Past</span>
+    <span class="ex-num-badge">03 / 22</span>
+    <h3>Вставь was / were</h3>
+    <p class="hint">Прошедшее время. Вчера, в прошлом году, раньше.</p>
+    <div class="fill-list" id="fill3">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">The flight <input class="fill-input" data-ans="was" placeholder="___"> delayed.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">My clients <input class="fill-input" data-ans="were" placeholder="___"> happy with the order.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">I <input class="fill-input" data-ans="was" placeholder="___"> in Bali last month.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">She <input class="fill-input" data-ans="was" placeholder="___"> tired after the meeting.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">5.</span>
+        <span class="fill-sentence">We <input class="fill-input" data-ans="were" placeholder="___"> busy all week.</span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill3', 'fb3')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill3', 'fb3')">Reset</button>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- Ex 4 -->
+  <div class="ex-card" id="ex4">
+    <span class="ex-tag">Fill in — Future</span>
+    <span class="ex-num-badge">04 / 22</span>
+    <h3>Вставь will be</h3>
+    <p class="hint">Будущее время. Форма одна для всех — will be.</p>
+    <div class="fill-list" id="fill4">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">I <input class="fill-input" data-ans="will be" placeholder="___" style="width:110px"> back in 2 hours.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">She <input class="fill-input" data-ans="will be" placeholder="___" style="width:110px"> at the meeting tomorrow.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">They <input class="fill-input" data-ans="will be" placeholder="___" style="width:110px"> ready by Friday.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">The deal <input class="fill-input" data-ans="will be" placeholder="___" style="width:110px"> done next week.</span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill4', 'fb4')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill4', 'fb4')">Reset</button>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- ── SECTION 3: NEGATIVES ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">03</span>
+    <span class="section-title">Make it negative</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 5 -->
+  <div class="ex-card" id="ex5">
+    <span class="ex-tag">Negatives</span>
+    <span class="ex-num-badge">05 / 22</span>
+    <h3>Впиши отрицательную форму</h3>
+    <p class="hint">Используй сокращения: isn't / aren't / wasn't / weren't / won't be</p>
+    <div class="fill-list" id="fill5">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">He <input class="fill-input" data-ans="isn't" placeholder="___"> online right now.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">I <input class="fill-input" data-ans="am not" placeholder="___" style="width:100px"> ready for this.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">The prices <input class="fill-input" data-ans="aren't" placeholder="___"> fair.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">She <input class="fill-input" data-ans="wasn't" placeholder="___"> at the office yesterday.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">5.</span>
+        <span class="fill-sentence">We <input class="fill-input" data-ans="won't be" placeholder="___" style="width:110px"> home tomorrow.</span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill5', 'fb5')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill5', 'fb5')">Reset</button>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- ── SECTION 4: QUESTIONS ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">04</span>
+    <span class="section-title">Make questions</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 6 -->
+  <div class="ex-card" id="ex6">
+    <span class="ex-tag">Question formation</span>
+    <span class="ex-num-badge">06 / 22</span>
+    <h3>Составь вопрос. Поставь TO BE первым</h3>
+    <p class="hint">Пример: She is busy → Is she busy?</p>
+    <div class="fill-list" id="fill6">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">You are ready → <input class="fill-input" data-ans="Are you ready?" placeholder="___?" style="width:180px"></span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">He is from Dubai → <input class="fill-input" data-ans="Is he from Dubai?" placeholder="___?" style="width:210px"></span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">They were online → <input class="fill-input" data-ans="Were they online?" placeholder="___?" style="width:210px"></span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">She will be late → <input class="fill-input" data-ans="Will she be late?" placeholder="___?" style="width:210px"></span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">5.</span>
+        <span class="fill-sentence">It is sold out → <input class="fill-input" data-ans="Is it sold out?" placeholder="___?" style="width:200px"></span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill6', 'fb6')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill6', 'fb6')">Reset</button>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- ── SECTION 5: ERROR CORRECTION ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">05</span>
+    <span class="section-title">Find & fix the mistake</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 7 -->
+  <div class="ex-card" id="ex7">
+    <span class="ex-tag">Error correction</span>
+    <span class="ex-num-badge">07 / 22</span>
+    <h3>В каждом предложении одна ошибка — исправь</h3>
+    <p class="hint">Напиши правильный вариант целого предложения справа.</p>
+    <div class="error-list" id="err7">
+      <div class="error-row">
+        <div class="error-sentence">Do you are ready?</div>
+        <input class="error-input" data-ans="Are you ready?" placeholder="Fix it here...">
+      </div>
+      <div class="error-row">
+        <div class="error-sentence">I don't am tired.</div>
+        <input class="error-input" data-ans="I am not tired." placeholder="Fix it here...">
+      </div>
+      <div class="error-row">
+        <div class="error-sentence">She is sick yesterday.</div>
+        <input class="error-input" data-ans="She was sick yesterday." placeholder="Fix it here...">
+      </div>
+      <div class="error-row">
+        <div class="error-sentence">He teaching now.</div>
+        <input class="error-input" data-ans="He is teaching now." placeholder="Fix it here...">
+      </div>
+      <div class="error-row">
+        <div class="error-sentence">They was in Phuket last week.</div>
+        <input class="error-input" data-ans="They were in Phuket last week." placeholder="Fix it here...">
+      </div>
+      <div class="error-row">
+        <div class="error-sentence">The meeting will is tomorrow.</div>
+        <input class="error-input" data-ans="The meeting will be tomorrow." placeholder="Fix it here...">
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkErrors('err7', 'fb7')">Check ✓</button>
+    <button class="reset-btn" onclick="resetErrors('err7', 'fb7')">Reset</button>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <!-- ── SECTION 6: SENTENCE BUILDER ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">06</span>
+    <span class="section-title">Build the sentence</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 8 -->
+  <div class="ex-card" id="ex8">
+    <span class="ex-tag">Sentence builder</span>
+    <span class="ex-num-badge">08 / 22</span>
+    <h3>Составь предложение — нажимай на слова по порядку</h3>
+    <p class="hint">Нажми на слова в правильном порядке. Нажми на слово в результате, чтобы убрать.</p>
+    <div id="builders"></div>
+  </div>
+
+  <!-- ── SECTION 7: INLINE CHOICE ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">07</span>
+    <span class="section-title">Choose in context</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 9 -->
+  <div class="ex-card" id="ex9">
+    <span class="ex-tag">Inline choice</span>
+    <span class="ex-num-badge">09 / 22</span>
+    <h3>Нажми на правильный вариант прямо в тексте</h3>
+    <p class="hint">Один клик — один ответ. После выбора видишь: верно или нет.</p>
+    <div style="font-size:15px;line-height:2.2;color:var(--text)" id="inline9">
+      My business partner <span class="inline-choice" data-opts="is|am|are" data-ans="is" onclick="inlineClick(this)">is / am / are</span> always on time. Last week he <span class="inline-choice" data-opts="was|were|is" data-ans="was" onclick="inlineClick(this)">was / were / is</span> in Istanbul for a deal. The prices there <span class="inline-choice" data-opts="was|were|are" data-ans="were" onclick="inlineClick(this)">was / were / are</span> great. Next month he <span class="inline-choice" data-opts="will be|is|was" data-ans="will be" onclick="inlineClick(this)">will be / is / was</span> in Dubai again. I <span class="inline-choice" data-opts="am|is|was" data-ans="am" onclick="inlineClick(this)">am / is / was</span> honestly jealous.
+    </div>
+  </div>
+
+  <!-- Ex 10 -->
+  <div class="ex-card" id="ex10">
+    <span class="ex-tag">Short conversation</span>
+    <span class="ex-num-badge">10 / 22</span>
+    <h3>Real talk — выбери правильную форму в диалоге</h3>
+    <p class="hint">Живой разговор. Нажми на нужный вариант.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.8" id="inline10">
+      <div><strong style="color:var(--pink)">A:</strong> Hey, <span class="inline-choice" data-opts="are you|is you|am you" data-ans="are you" onclick="inlineClick(this)">are you / is you / am you</span> free tonight?</div>
+      <div><strong style="color:var(--text-muted)">B:</strong> I <span class="inline-choice" data-opts="am not|is not|are not" data-ans="am not" onclick="inlineClick(this)">am not / is not / are not</span> sure yet. My client <span class="inline-choice" data-opts="is|am|are" data-ans="is" onclick="inlineClick(this)">is / am / are</span> still in a meeting.</div>
+      <div><strong style="color:var(--pink)">A:</strong> <span class="inline-choice" data-opts="Was|Were|Is" data-ans="Was" onclick="inlineClick(this)">Was / Were / Is</span> it the meeting about the new product?</div>
+      <div><strong style="color:var(--text-muted)">B:</strong> Yeah. Things <span class="inline-choice" data-opts="are|is|was" data-ans="are" onclick="inlineClick(this)">are / is / was</span> getting complicated. But I <span class="inline-choice" data-opts="will be|am|was" data-ans="will be" onclick="inlineClick(this)">will be / am / was</span> done by 8.</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8: MULTIPLE CHOICE ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">08</span>
+    <span class="section-title">Multiple choice</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 11 -->
+  <div class="ex-card" id="ex11">
+    <span class="ex-tag">Multiple choice</span>
+    <span class="ex-num-badge">11 / 22</span>
+    <h3>Выбери правильный вариант</h3>
+    <p class="hint">Одно предложение — три варианта — одно правильное.</p>
+    <div style="display:flex;flex-direction:column;gap:22px" id="mc11">
+
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text-muted)">Why ___ you so quiet today?</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">are<div class="mc-explain">You → are. Правило не меняется.</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">is<div class="mc-explain">is — только для he/she/it</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">do<div class="mc-explain">do с TO BE — никогда!</div></div></div>
+        </div>
+      </div>
+
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text-muted)">The stock ___ gone in 3 hours yesterday.</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">is<div class="mc-explain">is — настоящее время</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">was<div class="mc-explain">Yesterday → прошлое → was</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">were<div class="mc-explain">were — для множественного числа</div></div></div>
+        </div>
+      </div>
+
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text-muted)">I hope the deal ___ ready by Monday.</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">is<div class="mc-explain">is — сейчас, но это о будущем</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">was<div class="mc-explain">was — прошлое</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">will be<div class="mc-explain">By Monday = будущее → will be</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 9: MATCHING ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">09</span>
+    <span class="section-title">Match it</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 12 -->
+  <div class="ex-card" id="ex12">
+    <span class="ex-tag">Matching</span>
+    <span class="ex-num-badge">12 / 22</span>
+    <h3>Соедини предложение с нужной формой</h3>
+    <p class="hint">Нажми на предложение, потом на форму TO BE.</p>
+    <div class="match-grid" id="match12">
+      <div class="match-col" id="match-left">
+        <div class="match-item" data-id="m1" onclick="matchClick(this,'left')">I ___ in Phuket last week.<span class="match-badge">A</span></div>
+        <div class="match-item" data-id="m2" onclick="matchClick(this,'left')">My items ___ sold out tomorrow.<span class="match-badge">B</span></div>
+        <div class="match-item" data-id="m3" onclick="matchClick(this,'left')">She ___ so good at her job.<span class="match-badge">C</span></div>
+        <div class="match-item" data-id="m4" onclick="matchClick(this,'left')">We ___ busy every Monday.<span class="match-badge">D</span></div>
+      </div>
+      <div class="match-col" id="match-right">
+        <div class="match-item" data-pair="m3" onclick="matchClick(this,'right')">is</div>
+        <div class="match-item" data-pair="m1" onclick="matchClick(this,'right')">was</div>
+        <div class="match-item" data-pair="m4" onclick="matchClick(this,'right')">are</div>
+        <div class="match-item" data-pair="m2" onclick="matchClick(this,'right')">will be</div>
+      </div>
+    </div>
+    <div class="feedback" id="fb12" style="margin-top:12px"></div>
+  </div>
+
+  <!-- ── SECTION 10: TRANSLATION ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">10</span>
+    <span class="section-title">Translate it</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 13 -->
+  <div class="ex-card" id="ex13">
+    <span class="ex-tag">Russian → English</span>
+    <span class="ex-num-badge">13 / 22</span>
+    <h3>Переведи на английский</h3>
+    <p class="hint">Используй правильную форму TO BE. Без DO/DOES!</p>
+    <div class="trans-list" id="trans13">
+      <div class="trans-row">
+        <div class="trans-ru">Я не занят в понедельник.</div>
+        <input class="trans-input" data-ans="I am not busy on Monday." placeholder="Type in English...">
+      </div>
+      <div class="trans-row">
+        <div class="trans-ru">Она была в Бали в прошлом месяце.</div>
+        <input class="trans-input" data-ans="She was in Bali last month." placeholder="Type in English...">
+      </div>
+      <div class="trans-row">
+        <div class="trans-ru">Наш поставщик из Китая.</div>
+        <input class="trans-input" data-ans="Our supplier is from China." placeholder="Type in English...">
+      </div>
+      <div class="trans-row">
+        <div class="trans-ru">Они будут готовы к пятнице.</div>
+        <input class="trans-input" data-ans="They will be ready by Friday." placeholder="Type in English...">
+      </div>
+      <div class="trans-row">
+        <div class="trans-ru">Ты опоздал?</div>
+        <input class="trans-input" data-ans="Are you late?" placeholder="Type in English...">
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkTrans('trans13','fb13')">Check ✓</button>
+    <button class="reset-btn" onclick="resetTrans('trans13','fb13')">Reset</button>
+    <div class="feedback" id="fb13"></div>
+  </div>
+
+  <!-- Ex 14 -->
+  <div class="ex-card" id="ex14">
+    <span class="ex-tag">English → Russian context</span>
+    <span class="ex-num-badge">14 / 22</span>
+    <h3>Выбери правильный перевод</h3>
+    <p class="hint">Иногда форма меняет смысл. Нажми на правильный вариант.</p>
+    <div style="display:flex;flex-direction:column;gap:18px" id="mc14">
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text)">"Was the deal good?"</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Сделка была хорошей? <div class="mc-explain">Was = прошедшее, was the = вопрос</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Сделка хорошая? <div class="mc-explain">Это перевод "Is the deal good?"</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Сделка будет хорошей? <div class="mc-explain">Это "Will the deal be good?"</div></div></div>
+        </div>
+      </div>
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text)">"They won't be online."</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Они не были онлайн. <div class="mc-explain">Это "They weren't online."</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Их не будет онлайн. <div class="mc-explain">won't be = will not be = будущее отрицание</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Они не онлайн. <div class="mc-explain">Это "They are not online."</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 11: REORDER ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">11</span>
+    <span class="section-title">Reorder the words</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 15 -->
+  <div class="ex-card" id="ex15">
+    <span class="ex-tag">Word order</span>
+    <span class="ex-num-badge">15 / 22</span>
+    <h3>Расставь слова в правильном порядке</h3>
+    <p class="hint">Нажимай на слова — они встают в порядке нажатия. Нажми на слово в ответе, чтобы убрать.</p>
+    <div id="reorders"></div>
+  </div>
+
+  <!-- ── SECTION 12: CONTINUOUS ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">12</span>
+    <span class="section-title">TO BE in Continuous</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 16 -->
+  <div class="ex-card" id="ex16">
+    <span class="ex-tag">Continuous builder</span>
+    <span class="ex-num-badge">16 / 22</span>
+    <h3>Добавь TO BE — сделай Continuous</h3>
+    <p class="hint">She teaching → She is teaching. Выбери правильный вариант TO BE.</p>
+    <div style="display:flex;flex-direction:column;gap:16px" id="cont16">
+      <div class="qf-item">
+        <div class="qf-sentence">He ___ working on a new deal right now.</div>
+        <div class="qf-options" id="qo-c16a">
+          <input type="radio" name="c16a" id="c16a-1"><label class="qf-label" for="c16a-1" data-correct="true" data-group="c16a" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="c16a" id="c16a-2"><label class="qf-label" for="c16a-2" data-correct="false" data-group="c16a" onclick="qfLabel(this)">are</label>
+          <input type="radio" name="c16a" id="c16a-3"><label class="qf-label" for="c16a-3" data-correct="false" data-group="c16a" onclick="qfLabel(this)">was</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">I ___ waiting for your reply.</div>
+        <div class="qf-options" id="qo-c16b">
+          <input type="radio" name="c16b" id="c16b-1"><label class="qf-label" for="c16b-1" data-correct="true" data-group="c16b" onclick="qfLabel(this)">am</label>
+          <input type="radio" name="c16b" id="c16b-2"><label class="qf-label" for="c16b-2" data-correct="false" data-group="c16b" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="c16b" id="c16b-3"><label class="qf-label" for="c16b-3" data-correct="false" data-group="c16b" onclick="qfLabel(this)">were</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">They ___ shipping the order now.</div>
+        <div class="qf-options" id="qo-c16c">
+          <input type="radio" name="c16c" id="c16c-1"><label class="qf-label" for="c16c-1" data-correct="false" data-group="c16c" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="c16c" id="c16c-2"><label class="qf-label" for="c16c-2" data-correct="true" data-group="c16c" onclick="qfLabel(this)">are</label>
+          <input type="radio" name="c16c" id="c16c-3"><label class="qf-label" for="c16c-3" data-correct="false" data-group="c16c" onclick="qfLabel(this)">was</label>
+        </div>
+      </div>
+      <div class="qf-item">
+        <div class="qf-sentence">She ___ talking to the client when I called.</div>
+        <div class="qf-options" id="qo-c16d">
+          <input type="radio" name="c16d" id="c16d-1"><label class="qf-label" for="c16d-1" data-correct="false" data-group="c16d" onclick="qfLabel(this)">is</label>
+          <input type="radio" name="c16d" id="c16d-2"><label class="qf-label" for="c16d-2" data-correct="true" data-group="c16d" onclick="qfLabel(this)">was</label>
+          <input type="radio" name="c16d" id="c16d-3"><label class="qf-label" for="c16d-3" data-correct="false" data-group="c16d" onclick="qfLabel(this)">were</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 13: SPOT THE ODD ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">13</span>
+    <span class="section-title">Spot the odd one out</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 17 -->
+  <div class="ex-card" id="ex17">
+    <span class="ex-tag">Odd one out</span>
+    <span class="ex-num-badge">17 / 22</span>
+    <h3>Найди предложение с ошибкой в каждой группе</h3>
+    <p class="hint">В каждой группе — одно неправильное. Нажми на него.</p>
+    <div style="display:flex;flex-direction:column;gap:22px" id="odd17">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Group A</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">I am from Moscow.<div class="mc-explain">✓ Правильно</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">She is a seller.<div class="mc-explain">✓ Правильно</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">We is busy today.<div class="mc-explain">We → are, не is</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Group B</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Were you there?<div class="mc-explain">✓ Правильно</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Did you were tired?<div class="mc-explain">DID с TO BE — нельзя! Were you tired?</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Was the flight delayed?<div class="mc-explain">✓ Правильно</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 14: CONTEXT FILL ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">14</span>
+    <span class="section-title">Story — fill in the blanks</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 18 -->
+  <div class="ex-card" id="ex18">
+    <span class="ex-tag">Story context</span>
+    <span class="ex-num-badge">18 / 22</span>
+    <h3>Вставь нужную форму TO BE в мини-историю</h3>
+    <p class="hint">Читай контекст — прошлое, настоящее, будущее. Выбирай форму.</p>
+    <div style="font-size:15px;line-height:2.4;color:var(--text)" id="story18">
+      Last year I <span class="inline-choice" data-opts="was|am|were" data-ans="was" onclick="inlineClick(this)">was / am / were</span> just a regular seller on a marketplace. My products <span class="inline-choice" data-opts="was|were|are" data-ans="were" onclick="inlineClick(this)">was / were / are</span> cheap but the margins <span class="inline-choice" data-opts="wasn't|weren't|aren't" data-ans="weren't" onclick="inlineClick(this)">wasn't / weren't / aren't</span> great. Now things <span class="inline-choice" data-opts="are|were|was" data-ans="are" onclick="inlineClick(this)">are / were / was</span> different. My supplier <span class="inline-choice" data-opts="is|are|was" data-ans="is" onclick="inlineClick(this)">is / are / was</span> from Turkey — the quality <span class="inline-choice" data-opts="is|are|were" data-ans="is" onclick="inlineClick(this)">is / are / were</span> much better. Next month I <span class="inline-choice" data-opts="will be|am|was" data-ans="will be" onclick="inlineClick(this)">will be / am / was</span> at a trade show in Dubai. I <span class="inline-choice" data-opts="am|is|was" data-ans="am" onclick="inlineClick(this)">am / is / was</span> so excited.
+    </div>
+  </div>
+
+  <!-- ── SECTION 15: SHORT ANSWERS ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">15</span>
+    <span class="section-title">Real-life short answers</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 19 -->
+  <div class="ex-card" id="ex19">
+    <span class="ex-tag">Real conversation</span>
+    <span class="ex-num-badge">19 / 22</span>
+    <h3>Как ответить в реальной жизни?</h3>
+    <p class="hint">В учебнике пишут "Yes, it is". В жизни говорят иначе. Выбери живой ответ.</p>
+    <div style="display:flex;flex-direction:column;gap:18px" id="mc19">
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text)">"Is the product available?" — живой ответ</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yes, it is available. <div class="mc-explain">Звучит слишком книжно</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yeah, we have it! / Nope, sold out. <div class="mc-explain">Вот как говорят реально</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yes, it is being available. <div class="mc-explain">Грамматически неверно</div></div></div>
+        </div>
+      </div>
+      <div class="mc-block">
+        <div style="font-size:15px;font-weight:500;margin-bottom:10px;color:var(--text)">"Were you at the expo?" — живой ответ</div>
+        <div class="mc-group">
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yes, I was there at the expo. <div class="mc-explain">Повтор + книжно</div></div></div>
+          <div class="mc-item" data-correct="true" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yeah! / Nah, missed it. <div class="mc-explain">Быстро, естественно, по-американски</div></div></div>
+          <div class="mc-item" data-correct="false" onclick="mcClick(this)"><div class="mc-radio"></div><div class="mc-text">Yes, I were. <div class="mc-explain">I → was, не were</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 16: MIXED TENSES ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">16</span>
+    <span class="section-title">Mixed tenses — final round</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 20 -->
+  <div class="ex-card" id="ex20">
+    <span class="ex-tag">Mixed practice</span>
+    <span class="ex-num-badge">20 / 22</span>
+    <h3>Финальный раунд — все времена перемешаны</h3>
+    <p class="hint">Читай внимательно — смотри на маркеры времени!</p>
+    <div class="fill-list" id="fill20">
+      <div class="fill-row">
+        <span class="fill-num">1.</span>
+        <span class="fill-sentence">Right now I <input class="fill-input" data-ans="am" placeholder="___"> in a coffee shop in Bali.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">2.</span>
+        <span class="fill-sentence">Last year she <input class="fill-input" data-ans="was" placeholder="___"> a manager at a small company.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">3.</span>
+        <span class="fill-sentence">Next week they <input class="fill-input" data-ans="will be" placeholder="___" style="width:110px"> at the Shanghai trade show.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">4.</span>
+        <span class="fill-sentence">In 2020 the prices <input class="fill-input" data-ans="were" placeholder="___"> very low.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">5.</span>
+        <span class="fill-sentence">She <input class="fill-input" data-ans="isn't" placeholder="___"> free on weekends.</span>
+      </div>
+      <div class="fill-row">
+        <span class="fill-num">6.</span>
+        <span class="fill-sentence"><input class="fill-input" data-ans="Are" placeholder="___"> your clients happy with the service?</span>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkFill('fill20', 'fb20')">Check ✓</button>
+    <button class="reset-btn" onclick="resetFill('fill20', 'fb20')">Reset</button>
+    <div class="feedback" id="fb20"></div>
+  </div>
+
+  <!-- Ex 21 — Tag questions -->
+  <div class="ex-card" id="ex21">
+    <span class="ex-tag">Tag questions</span>
+    <span class="ex-num-badge">21 / 22</span>
+    <h3>Добавь хвостик — tag question</h3>
+    <p class="hint">She is busy, ___ she? → isn't. Выбери правильный вариант из списка.</p>
+    <div class="tag-list" id="tags21">
+      <div class="tag-row">
+        <span>You are from Moscow, </span>
+        <select class="tag-select" data-ans="aren't" onchange="tagCheck(this)">
+          <option value="">---</option>
+          <option>isn't</option>
+          <option>aren't</option>
+          <option>wasn't</option>
+        </select>
+        <span> you?</span>
+      </div>
+      <div class="tag-row">
+        <span>He was late, </span>
+        <select class="tag-select" data-ans="wasn't" onchange="tagCheck(this)">
+          <option value="">---</option>
+          <option>isn't</option>
+          <option>wasn't</option>
+          <option>weren't</option>
+        </select>
+        <span> he?</span>
+      </div>
+      <div class="tag-row">
+        <span>They will be ready, </span>
+        <select class="tag-select" data-ans="won't" onchange="tagCheck(this)">
+          <option value="">---</option>
+          <option>won't</option>
+          <option>aren't</option>
+          <option>wasn't</option>
+        </select>
+        <span> they?</span>
+      </div>
+      <div class="tag-row">
+        <span>It is sold out, </span>
+        <select class="tag-select" data-ans="isn't" onchange="tagCheck(this)">
+          <option value="">---</option>
+          <option>aren't</option>
+          <option>isn't</option>
+          <option>won't</option>
+        </select>
+        <span> it?</span>
+      </div>
+    </div>
+    <div class="feedback" id="fb21" style="margin-top:12px"></div>
+  </div>
+
+  <!-- ── SECTION 17: MINI TEXT WRITING ── -->
+  <div class="section-label" style="margin-top:36px">
+    <span class="section-num">17</span>
+    <span class="section-title">Write it — мини текст</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Ex 22 — Telegram writing task -->
+  <div class="tg-block" id="ex22">
+    <div class="ex-num-badge" style="position:absolute;top:22px;right:24px;color:rgba(255,255,255,0.25);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em">22 / 22</div>
+    <div class="tg-eyebrow">Exercise 22 · Writing task</div>
+    <h2>Напиши о себе — и отправь в Telegram</h2>
+    <p>Это финальное задание. Используй TO BE во всех трёх временах. Напиши текст и отправь учителю.</p>
+
+    <div class="tg-prompt">
+      <p>Расскажи о себе и своём бизнесе. Ответь на эти вопросы в одном тексте (5–8 предложений):</p>
+      <p style="margin-top:10px">
+        <strong>Now:</strong> Who are you? Where are you from? What is your business?<br>
+        <strong>Past:</strong> Where were you last month? What was your biggest deal?<br>
+        <strong>Future:</strong> Where will you be next month? What will your next goal be?
+      </p>
+    </div>
+
+    <div class="tg-rules">
+      <div class="tg-rule"><div class="tg-rule-dot"></div><span>Минимум 5 предложений</span></div>
+      <div class="tg-rule"><div class="tg-rule-dot"></div><span>Используй am / is / are — was / were — will be</span></div>
+    </div>
+  </div>
+
+
+
+  <div class="footer-wm">@ennassty · Workbook: TO BE · American English</div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ── QF CLICK ──────────────────────────────────────────
+function qfLabel(label) {
+  var container = label.closest('.qf-options');
+  if (!container || container.classList.contains('done')) return;
+  container.classList.add('done');
+  var labels = container.querySelectorAll('.qf-label');
+  labels.forEach(function(l) { l.onclick = null; });
+  if (label.dataset.correct === 'true') {
+    label.classList.add('correct');
+  } else {
+    label.classList.add('wrong');
+    labels.forEach(function(l) { if (l.dataset.correct === 'true') l.classList.add('correct'); });
+  }
+}
+
+// ── FILL IN ───────────────────────────────────────────
+function checkFill(containerId, fbId) {
+  const inputs = document.querySelectorAll(`#${containerId} .fill-input`);
+  let right = 0, total = inputs.length;
+  inputs.forEach(inp => {
+    const ans = inp.dataset.ans.trim().toLowerCase();
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (!val) return;
+    if (val === ans) { inp.classList.add('correct'); right++; }
+    else inp.classList.add('wrong');
+  });
+  const fb = document.getElementById(fbId);
+  const filled = [...inputs].filter(i => i.value.trim()).length;
+  if (!filled) { fb.className = 'feedback bad'; fb.textContent = 'Fill in at least one answer first!'; return; }
+  fb.className = right === total ? 'feedback good' : 'feedback bad';
+  fb.textContent = right === total ? `Perfect! All ${total} correct 🎯` : `${right} of ${total} correct. Check the red ones.`;
+}
+
+function resetFill(containerId, fbId) {
+  document.querySelectorAll(`#${containerId} .fill-input`).forEach(inp => {
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  const fb = document.getElementById(fbId);
+  if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+}
+
+// ── ERROR CORRECTION ──────────────────────────────────
+function checkErrors(containerId, fbId) {
+  const inputs = document.querySelectorAll(`#${containerId} .error-input`);
+  let right = 0, total = inputs.length;
+  inputs.forEach(inp => {
+    const ans = inp.dataset.ans.trim().toLowerCase();
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (!val) return;
+    if (val === ans) { inp.classList.add('correct'); right++; }
+    else inp.classList.add('wrong');
+  });
+  const fb = document.getElementById(fbId);
+  const filled = [...inputs].filter(i => i.value.trim()).length;
+  if (!filled) { fb.className = 'feedback bad'; fb.textContent = 'Write something first!'; return; }
+  fb.className = right === total ? 'feedback good' : 'feedback bad';
+  fb.textContent = right === total ? `All ${total} fixed correctly! Great job.` : `${right} of ${total} correct.`;
+}
+
+function resetErrors(containerId, fbId) {
+  document.querySelectorAll(`#${containerId} .error-input`).forEach(inp => {
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  const fb = document.getElementById(fbId);
+  if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+}
+
+// ── TRANSLATION ───────────────────────────────────────
+function checkTrans(containerId, fbId) {
+  const inputs = document.querySelectorAll(`#${containerId} .trans-input`);
+  let right = 0, total = inputs.length;
+  inputs.forEach(inp => {
+    const ans = inp.dataset.ans.trim().toLowerCase();
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (!val) return;
+    if (val === ans) { inp.classList.add('correct'); right++; }
+    else inp.classList.add('wrong');
+  });
+  const fb = document.getElementById(fbId);
+  const filled = [...inputs].filter(i => i.value.trim()).length;
+  if (!filled) { fb.className = 'feedback bad'; fb.textContent = 'Translate at least one sentence!'; return; }
+  fb.className = right === total ? 'feedback good' : 'feedback bad';
+  fb.textContent = right === total ? `Excellent! ${total}/${total} correct!` : `${right} of ${total} exact match. Check capitalization and punctuation too.`;
+}
+
+function resetTrans(containerId, fbId) {
+  document.querySelectorAll(`#${containerId} .trans-input`).forEach(inp => {
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  const fb = document.getElementById(fbId);
+  if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+}
+
+// ── MC CLICK ──────────────────────────────────────────
+function mcClick(item) {
+  const group = item.closest('.mc-block') || item.closest('.mc-group');
+  const parent = item.parentElement;
+  const already = [...parent.children].some(c => c.classList.contains('correct') || c.classList.contains('wrong'));
+  if (already) return;
+  if (item.dataset.correct === 'true') {
+    item.classList.add('correct');
+  } else {
+    item.classList.add('wrong');
+    [...parent.children].forEach(c => { if (c.dataset.correct === 'true') c.classList.add('correct'); });
+  }
+}
+
+// ── INLINE CLICK ──────────────────────────────────────
+function inlineClick(el) {
+  if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+  const opts = el.dataset.opts.split('|');
+  const ans = el.dataset.ans;
+  const current = el.textContent.trim();
+  const idx = opts.indexOf(current);
+  const clicked = opts[idx];
+  if (clicked === ans) {
+    el.textContent = ans;
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    setTimeout(() => {
+      el.classList.remove('wrong');
+      const next = opts[(idx + 1) % opts.length];
+      el.textContent = next;
+    }, 700);
+  }
+}
+
+// ── MATCHING ──────────────────────────────────────────
+let matchSelected = { left: null, right: null };
+
+function matchClick(el, side) {
+  if (el.classList.contains('matched-ok') || el.classList.contains('matched-fail')) return;
+  if (matchSelected[side]) matchSelected[side].classList.remove('selected');
+  matchSelected[side] = el;
+  el.classList.add('selected');
+  if (matchSelected.left && matchSelected.right) {
+    const leftId = matchSelected.left.dataset.id;
+    const rightPair = matchSelected.right.dataset.pair;
+    if (leftId === rightPair) {
+      matchSelected.left.classList.remove('selected'); matchSelected.left.classList.add('matched-ok');
+      matchSelected.right.classList.remove('selected'); matchSelected.right.classList.add('matched-ok');
+    } else {
+      matchSelected.left.classList.remove('selected'); matchSelected.left.classList.add('matched-fail');
+      matchSelected.right.classList.remove('selected'); matchSelected.right.classList.add('matched-fail');
+      setTimeout(() => {
+        matchSelected.left && matchSelected.left.classList.remove('matched-fail');
+        matchSelected.right && matchSelected.right.classList.remove('matched-fail');
+      }, 800);
+    }
+    matchSelected = { left: null, right: null };
+    const allLeft = document.querySelectorAll('#match-left .match-item');
+    const done = [...allLeft].filter(i => i.classList.contains('matched-ok')).length;
+    if (done === allLeft.length) {
+      document.getElementById('fb12').className = 'feedback good';
+      document.getElementById('fb12').textContent = 'All matched! Perfect! 🎯';
+    }
+  }
+}
+
+// ── TAG CHECK ─────────────────────────────────────────
+function tagCheck(sel) {
+  const ans = sel.dataset.ans;
+  sel.classList.remove('correct','wrong');
+  if (!sel.value) return;
+  if (sel.value === ans) sel.classList.add('correct');
+  else sel.classList.add('wrong');
+  const all = document.querySelectorAll('#tags21 .tag-select');
+  const done = [...all].filter(s => s.value).length;
+  if (done === all.length) {
+    const right = [...all].filter(s => s.classList.contains('correct')).length;
+    const fb = document.getElementById('fb21');
+    fb.className = right === all.length ? 'feedback good' : 'feedback bad';
+    fb.textContent = right === all.length ? 'All tag questions correct! 🎯' : `${right} of ${all.length} correct.`;
+  }
+}
+
+// ── SENTENCE BUILDER ──────────────────────────────────
+const builderData = [
+  { id: 'b1', words: ['am', 'not', 'I', 'ready', 'yet'], answer: 'I am not ready yet' },
+  { id: 'b2', words: ['she', 'in', 'was', 'Dubai', 'last', 'year'], answer: 'she was in Dubai last year' },
+  { id: 'b3', words: ['will', 'the', 'deal', 'be', 'next', 'week', 'done'], answer: 'the deal will be done next week' },
+];
+
+function initBuilders() {
+  const container = document.getElementById('builders');
+  builderData.forEach((b, bi) => {
+    const shuffled = [...b.words].sort(() => Math.random() - 0.5);
+    const div = document.createElement('div');
+    div.style.marginBottom = '22px';
+    div.innerHTML = `
+      <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Sentence ${bi+1}</div>
+      <div class="builder-area" id="area-${b.id}" onclick="areaClick(event,'${b.id}')"><span style="color:var(--text-light);font-size:13px">Tap words below →</span></div>
+      <div class="builder-words" id="chips-${b.id}">
+        ${shuffled.map(w => `<span class="word-chip" onclick="chipClick(this,'${b.id}')">${w}</span>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="check-btn" onclick="checkBuilder('${b.id}','${b.answer}','fbB${bi}')" style="margin-top:8px">Check ✓</button>
+        <button class="reset-btn" onclick="resetBuilder('${b.id}')" style="margin-top:8px">Reset</button>
+      </div>
+      <div class="feedback" id="fbB${bi}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function chipClick(chip, id) {
+  if (chip.classList.contains('used')) return;
+  chip.classList.add('used');
+  const area = document.getElementById(`area-${id}`);
+  const placeholder = area.querySelector('span');
+  if (placeholder) placeholder.remove();
+  area.classList.add('has-content');
+  const placed = document.createElement('span');
+  placed.className = 'placed-chip';
+  placed.textContent = chip.textContent;
+  placed.dataset.word = chip.textContent;
+  placed.dataset.sourceId = chip.textContent;
+  placed.onclick = () => removeFromArea(placed, id, chip);
+  area.appendChild(placed);
+  area.classList.remove('correct-ans','wrong-ans');
+}
+
+function removeFromArea(placed, id, originalChip) {
+  placed.remove();
+  originalChip.classList.remove('used');
+  const area = document.getElementById(`area-${id}`);
+  if (!area.querySelector('.placed-chip')) {
+    area.classList.remove('has-content');
+    area.innerHTML = '<span style="color:var(--text-light);font-size:13px">Tap words below →</span>';
+  }
+  area.classList.remove('correct-ans','wrong-ans');
+}
+
+function areaClick(e, id) { }
+
+function checkBuilder(id, answer, fbId) {
+  const area = document.getElementById(`area-${id}`);
+  const chips = area.querySelectorAll('.placed-chip');
+  const built = [...chips].map(c => c.textContent.toLowerCase()).join(' ');
+  area.classList.remove('correct-ans','wrong-ans');
+  const fb = document.getElementById(fbId);
+  if (!chips.length) { fb.className = 'feedback bad'; fb.textContent = 'Build the sentence first!'; return; }
+  if (built === answer.toLowerCase()) {
+    area.classList.add('correct-ans');
+    fb.className = 'feedback good'; fb.textContent = 'Correct! Great job! 🎯';
+  } else {
+    area.classList.add('wrong-ans');
+    fb.className = 'feedback bad'; fb.textContent = `Not quite. Try again!`;
+  }
+}
+
+function resetBuilder(id) {
+  const area = document.getElementById(`area-${id}`);
+  area.innerHTML = '<span style="color:var(--text-light);font-size:13px">Tap words below →</span>';
+  area.classList.remove('has-content','correct-ans','wrong-ans');
+  document.querySelectorAll(`#chips-${id} .word-chip`).forEach(c => c.classList.remove('used'));
+}
+
+// ── REORDER ───────────────────────────────────────────
+const reorderData = [
+  { id: 'r1', words: ['you', 'Were', 'at', 'the', 'meeting', 'yesterday', '?'], answer: 'Were you at the meeting yesterday ?' },
+  { id: 'r2', words: ['not', 'He', 'is', 'available', 'today'], answer: 'He is not available today' },
+  { id: 'r3', words: ['be', 'will', 'ready', 'They', 'soon'], answer: 'They will be ready soon' },
+];
+
+function initReorders() {
+  const container = document.getElementById('reorders');
+  reorderData.forEach((r, ri) => {
+    const shuffled = [...r.words].sort(() => Math.random() - 0.5);
+    const div = document.createElement('div');
+    div.style.marginBottom = '22px';
+    div.innerHTML = `
+      <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Sentence ${ri+1}</div>
+      <div class="builder-area" id="rarea-${r.id}"><span style="color:var(--text-light);font-size:13px">Tap words below →</span></div>
+      <div class="builder-words" id="rchips-${r.id}">
+        ${shuffled.map(w => `<span class="word-chip" onclick="rChipClick(this,'${r.id}')">${w}</span>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="check-btn" onclick="checkReorder('${r.id}','${r.answer}','fbR${ri}')" style="margin-top:8px">Check ✓</button>
+        <button class="reset-btn" onclick="resetReorder('${r.id}')" style="margin-top:8px">Reset</button>
+      </div>
+      <div class="feedback" id="fbR${ri}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function rChipClick(chip, id) {
+  if (chip.classList.contains('used')) return;
+  chip.classList.add('used');
+  const area = document.getElementById(`rarea-${id}`);
+  const placeholder = area.querySelector('span');
+  if (placeholder) placeholder.remove();
+  area.classList.add('has-content');
+  const placed = document.createElement('span');
+  placed.className = 'placed-chip';
+  placed.textContent = chip.textContent;
+  placed.onclick = () => { placed.remove(); chip.classList.remove('used'); if (!area.querySelector('.placed-chip')) { area.classList.remove('has-content'); area.innerHTML = '<span style="color:var(--text-light);font-size:13px">Tap words below →</span>'; } };
+  area.appendChild(placed);
+  area.classList.remove('correct-ans','wrong-ans');
+}
+
+function checkReorder(id, answer, fbId) {
+  const area = document.getElementById(`rarea-${id}`);
+  const chips = area.querySelectorAll('.placed-chip');
+  const built = [...chips].map(c => c.textContent).join(' ');
+  area.classList.remove('correct-ans','wrong-ans');
+  const fb = document.getElementById(fbId);
+  if (!chips.length) { fb.className = 'feedback bad'; fb.textContent = 'Arrange the words first!'; return; }
+  if (built === answer) {
+    area.classList.add('correct-ans');
+    fb.className = 'feedback good'; fb.textContent = 'Perfect order! 🎯';
+  } else {
+    area.classList.add('wrong-ans');
+    fb.className = 'feedback bad'; fb.textContent = 'Try again!';
+  }
+}
+
+function resetReorder(id) {
+  const area = document.getElementById(`rarea-${id}`);
+  area.innerHTML = '<span style="color:var(--text-light);font-size:13px">Tap words below →</span>';
+  area.classList.remove('has-content','correct-ans','wrong-ans');
+  document.querySelectorAll(`#rchips-${id} .word-chip`).forEach(c => c.classList.remove('used'));
+}
+
+// ── SCORE ─────────────────────────────────────────────
+function calcScore() {
+  let correct = 0, total = 0;
+
+  // QF groups — count one per group
+  const qfGroups = new Set();
+  document.querySelectorAll('.qf-btn').forEach(b => qfGroups.add(b.dataset.group));
+  qfGroups.forEach(g => {
+    const btns = document.querySelectorAll(`.qf-btn[data-group="${g}"]`);
+    total++;
+    if ([...btns].some(b => b.classList.contains('correct') && b.dataset.correct === 'true')) correct++;
+  });
+
+  // inline choices
+  document.querySelectorAll('.inline-choice').forEach(el => {
+    total++;
+    if (el.classList.contains('correct')) correct++;
+  });
+
+  // MC — count one per mc-block (closest parent with mc-group)
+  document.querySelectorAll('.mc-block').forEach(block => {
+    total++;
+    if (block.querySelector('.mc-item.correct')) correct++;
+  });
+  // mc-items not inside mc-block (like ex17 odd-one-out)
+  document.querySelectorAll('.mc-group:not(.mc-block .mc-group)').forEach(grp => {
+    total++;
+    if (grp.querySelector('.mc-item.correct')) correct++;
+  });
+
+  // fill inputs
+  document.querySelectorAll('.fill-input').forEach(inp => {
+    total++;
+    if (inp.classList.contains('correct')) correct++;
+  });
+
+  // error inputs
+  document.querySelectorAll('.error-input').forEach(inp => {
+    total++;
+    if (inp.classList.contains('correct')) correct++;
+  });
+
+  // translation inputs
+  document.querySelectorAll('.trans-input').forEach(inp => {
+    total++;
+    if (inp.classList.contains('correct')) correct++;
+  });
+
+  // tag selects
+  document.querySelectorAll('.tag-select').forEach(sel => {
+    total++;
+    if (sel.classList.contains('correct')) correct++;
+  });
+
+  // matching pairs — count left items
+  document.querySelectorAll('#match-left .match-item').forEach(item => {
+    total++;
+    if (item.classList.contains('matched-ok')) correct++;
+  });
+
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('scoreNum').textContent = correct;
+  document.getElementById('scoreTotal').textContent = ' / ' + total;
+  document.getElementById('scoreFill').style.width = pct + '%';
+}
+
+// ── INIT ──────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initBuilders();
+  initReorders();
+});
+</script>
+</body>
+</html>
